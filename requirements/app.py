@@ -1,7 +1,7 @@
 
 import streamlit as st
 import pandas as pd
-import matplotlib.pyplot as plt
+
 
 st.set_page_config(
     page_title="Quản lý điểm sinh viên",
@@ -87,24 +87,10 @@ st.dataframe(df, use_container_width=True, hide_index=True)
 # 8. Vẽ biểu đồ
 st.subheader("📈 Biểu đồ điểm tổng kết")
 
-fig, ax = plt.subplots(figsize=(12, 6))
-
-ax.bar(
-    df["Họ và tên"],
-    df["Điểm tổng kết"],
-    color="skyblue"
+st.bar_chart(
+    df.set_index("Họ và tên")["Điểm tổng kết"]
 )
 
-ax.set_title("Biểu đồ tổng kết của 10 sinh viên")
-ax.set_xlabel("Tên sinh viên")
-ax.set_ylabel("Điểm tổng kết")
-ax.set_ylim(0, 10)
-
-plt.xticks(rotation=45, ha="right")
-plt.tight_layout()
-
-st.pyplot(fig)
-plt.close(fig)
 
 # 9. Tải bảng điểm
 st.subheader("📥 Tải bảng điểm")
