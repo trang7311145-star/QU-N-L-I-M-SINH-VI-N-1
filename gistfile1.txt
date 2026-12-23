@@ -1,0 +1,78 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+tieude = ["ho va ten ", "điểm chuyên cần", "điểm giữa kỳ", "điểm cuối kỳ", "điểm tổng kết", "xếp loại"]
+
+# Tách các giá trị thành từng phần tử riêng biệt trong list
+nguoi1 = ["nguyễn lê quỳnh trang", 10, 9, 10]
+nguoi2 = ["trần thu trúc", 9, 9, 9]
+nguoi3 = ["hoàng trần vĩ cầm", 8, 9, 9]
+nguoi4 = ["nguyễn minh hiếu", 3, 7, 2]
+nguoi5 = ["phạm hoàng lam", 10, 7, 6]
+nguoi6 = ["nguyễn lê phương thảo", 6, 7, 9]
+nguoi7 = ["nguyễn trúc linh", 3, 10, 3]
+nguoi8 = ["lê linh đan", 9, 10, 8]
+nguoi9 = ["lê đạt dũng", 4, 5, 6]
+nguoi10 = ["nguyễn lê trâm anh", 4, 5, 6]
+
+ds = [nguoi1, nguoi2, nguoi3, nguoi4, nguoi5, nguoi6, nguoi7, nguoi8, nguoi9, nguoi10]
+
+tong_diem = 0
+# Tạo bản sao danh sách để không bị lặp lại hành động append nếu chạy cell nhiều lần
+ds_copy = [list(n) for n in ds]
+
+for nguoi in ds_copy:
+  # 1. Tính điểm tổng kết
+  Tong_ket = round((nguoi[1] * 0.2 + nguoi[2] * 0.3 + nguoi[3] * 0.5), 2)
+  nguoi.append(Tong_ket)
+  tong_diem += Tong_ket
+
+  # 2. Xếp loại học lực
+  if Tong_ket >= 8.5:
+    nguoi.append("giỏi")
+  elif 7.0 <= Tong_ket < 8.5:
+    nguoi.append("khá")
+  elif 5.0 <= Tong_ket < 7.0:
+    nguoi.append("trung bình")
+  else:
+    nguoi.append("yếu")
+
+# Tính điểm tổng kết trung bình của cả lớp
+tong_ket_trung_binh = tong_diem / len(ds_copy)
+print(f"Điểm tổng kết trung bình của cả lớp: {tong_ket_trung_binh:.2f}\n")
+
+# Tạo DataFrame hiển thị danh sách
+df = pd.DataFrame(ds_copy, columns=tieude)
+display(df)
+print(f"\nĐiểm tổng kết trung bình của cả lớp là: {tong_ket_trung_binh:.2f}")
+
+sv_cao_nhat = ds_copy[0]
+for nguoi in ds_copy:
+  if nguoi[4] > sv_cao_nhat[4]:
+    sv_cao_nhat = nguoi
+print(f"\nSinh viên có điểm cao nhất là: {sv_cao_nhat[0]}")
+print(f"Số điểm đạt được: {sv_cao_nhat[4]:.2f}")
+
+sv_thap_nhat = ds_copy[0]
+for nguoi in ds_copy:
+  if nguoi[4] < sv_thap_nhat[4]:
+    sv_thap_nhat = nguoi
+print(f"\nSinh viên có điểm thấp nhất là: {sv_thap_nhat[0]}")
+print(f"Số điểm đạt được: {sv_thap_nhat[4]:.2f}")
+
+so_luong_dat = 0
+for nguoi in ds_copy:
+  if nguoi[4] >= 5.0:
+    so_luong_dat += 1
+
+print(f"\nTổng số sinh viên đạt là: {so_luong_dat} / {len(ds_copy)} sinh viên.")
+
+# Vẽ biểu đồ trực quan
+plt.figure(figsize=(10, 5))
+plt.bar(df["ho va ten "], df["điểm tổng kết"], color='skyblue')
+plt.title("Biểu đồ tổng kết của 10 sinh viên")
+plt.xlabel('Tên sinh viên')
+plt.ylabel("Điểm tổng kết")
+plt.xticks(rotation=45, ha='right')
+plt.tight_layout()
+plt.show()
