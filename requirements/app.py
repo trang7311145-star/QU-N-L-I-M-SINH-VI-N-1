@@ -90,18 +90,33 @@ st.bar_chart(
     df.set_index("Họ và tên")["Điểm tổng kết"]
 )
 
-# 8. Thong ke xep loai
-st.subheader("📊 Thống kê xếp loại")
-st.write(df["Xếp loại"].value_counts())
+# CHỨC NĂNG TRA CỨU BẢNG ĐIỂM BẰNG FOR
 
-# 9. Tai bang diem
-csv = df.to_csv(index=False).encode("utf-8-sig")
+st.divider()
+st.header("🔍 Tra cứu bảng điểm")
 
-st.download_button(
-    label="📥 Tải bảng điểm",
-    data=csv,
-    file_name="bang_diem.csv",
-    mime="text/csv"
+ten_tim = st.text_input("Nhập họ tên sinh viên:")
+
+if st.button("Tra cứu"):
+    if ten_tim.strip() == "":
+        st.warning("Vui lòng nhập họ tên!")
+    else:
+        tim_thay = False
+
+        for i in range(len(df)):
+            ho_ten = str(df.iloc[i]["Họ tên"])
+
+            if ten_tim.strip().lower() in ho_ten.lower():
+                tim_thay = True
+
+                st.success("Tìm thấy sinh viên!")
+
+                st.write("**Họ tên:**", ho_ten)
+                st.dataframe(df.iloc[[i]])
+
+        if not tim_thay:
+            st.error("Không tìm thấy sinh viên!")
+st.caption("người tạo ứng dung: Nguyễn Lê Quỳnh Trang - MSSV: 045308003157
 )
 
 
