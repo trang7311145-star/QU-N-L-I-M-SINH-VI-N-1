@@ -117,6 +117,6 @@ if st.button("Tra cứu"):
         if not tim_thay:
             st.error("Không tìm thấy sinh viên!")
 st.caption("người tạo ứng dung: Nguyễn Lê Quỳnh Trang - MSSV: 045308003157
-)
+
 
 
